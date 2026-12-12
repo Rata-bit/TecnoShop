@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rat | Computadoras, Laptops y Accesorios</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            comic: ['Bangers', 'cursive'],
+            comicSub: ['Comic Neue', 'cursive'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            mono: {
+              bg: '#0A0A0A',
+              surface: '#141414',
+              line: '#2C2C2C',
+              ink: '#FAFAFA',
+              muted: '#A3A3A3',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="bg-mono-bg text-mono-ink selection:bg-white selection:text-black">
+  <div id="toast" class="fixed bottom-24 right-5 z-50 hidden items-center rounded-xl border-2 border-white bg-neutral-950 px-4 py-3 text-sm font-semibold text-white shadow-xl">
+    <span id="toast-message">Producto agregado</span>
+  </div>
+
+  <!-- ENCABEZADO -->
+  <header class="sticky top-0 z-40 border-b border-mono-line bg-mono-bg/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="#inicio" class="flex items-center gap-3">
+        <div class="comic-badge flex h-11 w-14 items-center justify-center rounded-xl border-2 border-white bg-white text-black">
+          <span class="font-comic text-2xl tracking-wider leading-none">Rat</span>
+        </div>
+        <div>
+          <div class="font-comic text-3xl tracking-wider text-white leading-none">Rat</div>
+          <p class="font-comicSub text-xs font-bold uppercase tracking-widest text-neutral-400">Hardware y Accesorios</p>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-xs font-semibold uppercase tracking-widest text-neutral-300 md:flex">
+        <a href="#inicio" class="transition hover:text-white">Inicio</a>
+        <a href="#categorias" class="transition hover:text-white">Categorías</a>
+        <a href="#productos" class="transition hover:text-white">Productos</a>
+        <a href="#ofertas" class="transition hover:text-white">Ofertas</a>
+        <a href="#nosotros" class="transition hover:text-white">Nosotros</a>
+        <a href="#contacto" class="transition hover:text-white">Contacto</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="open-cart-btn" type="button" class="flex items-center gap-2 rounded-xl border-2 border-white bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-black transition hover:bg-neutral-200">
+          <span>Carrito</span>
+          <span id="cart-count" class="rounded-full bg-black px-2 py-0.5 font-comicSub text-xs font-bold text-white">0</span>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" class="rounded-xl border border-mono-line bg-mono-surface px-3 py-2 text-xs font-semibold uppercase tracking-wider text-white md:hidden">
+          Menú
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-mono-line bg-mono-surface px-4 py-4 md:hidden">
+      <div class="flex flex-col gap-3 text-xs font-semibold uppercase tracking-widest text-neutral-300">
+        <a href="#inicio" class="mobile-link py-1 hover:text-white">Inicio</a>
+        <a href="#categorias" class="mobile-link py-1 hover:text-white">Categorías</a>
+        <a href="#productos" class="mobile-link py-1 hover:text-white">Productos</a>
+        <a href="#ofertas" class="mobile-link py-1 hover:text-white">Ofertas</a>
+        <a href="#nosotros" class="mobile-link py-1 hover:text-white">Nosotros</a>
+        <a href="#contacto" class="mobile-link py-1 hover:text-white">Contacto</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. INICIO -->
+    <section id="inicio" class="border-b border-mono-line py-14 sm:py-20 lg:py-24">
+      <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div class="space-y-6 lg:col-span-6">
+          <div class="inline-block rounded-full border border-white/30 bg-mono-surface px-4 py-1.5 font-comicSub text-xs font-bold uppercase tracking-widest text-neutral-200">
+            Rat • Línea Gamer & Tecnología
+          </div>
+
+          <h1 class="font-comic text-5xl tracking-wide text-white sm:text-6xl lg:text-7xl leading-[0.98]">
+            POTENCIA TU MUNDO GAMER
+          </h1>
+
+          <p class="max-w-xl text-base leading-relaxed text-neutral-300 sm:text-lg">
+            En <strong class="font-comicSub text-lg font-bold tracking-wide text-white">Rat</strong> encuentras laptops, cases, monitores, teclados, mouse y audífonos con precios en soles y envío a todo el país.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <a href="#productos" class="inline-flex items-center justify-center rounded-2xl border-2 border-white bg-white px-7 py-3.5 font-comic text-xl tracking-wider text-black transition hover:bg-neutral-200">
+              EXPLORAR PRODUCTOS
+            </a>
+            <a href="#ofertas" class="inline-flex items-center justify-center rounded-2xl border border-mono-line bg-mono-surface px-6 py-3.5 text-xs font-bold uppercase tracking-widest text-white transition hover:border-white">
+              Ver ofertas
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 border-t border-mono-line pt-6">
+            <div>
+              <div class="font-comic text-3xl tracking-wide text-white">100%</div>
+              <div class="text-xs uppercase tracking-wider text-neutral-400">Originales</div>
+            </div>
+            <div>
+              <div class="font-comic text-3xl tracking-wide text-white">180Hz</div>
+              <div class="text-xs uppercase tracking-wider text-neutral-400">Alta tasa</div>
+            </div>
+            <div>
+              <div class="font-comic text-3xl tracking-wide text-white">S/ 399+</div>
+              <div class="text-xs uppercase tracking-wider text-neutral-400">Envío gratis</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="rounded-3xl border border-mono-line bg-mono-surface p-2.5">
+            <div class="relative overflow-hidden rounded-2xl bg-black">
+              <img
+                src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=1200&q=80"
+                alt="Computadora gamer con iluminación"
+                class="h-[340px] w-full object-cover sm:h-[420px]"
+              />
+              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-2xl border border-white/25 bg-black/80 px-4 py-3 backdrop-blur-sm">
+                <div>
+                  <p class="font-comic text-xl tracking-wider text-white leading-none">Rat SETUP</p>
+                  <p class="mt-1 text-xs text-neutral-200">Equipos y periféricos de alto desempeño</p>
+                </div>
+                <span class="rounded-xl border border-white bg-white px-3 py-1 font-comicSub text-xs font-bold uppercase text-black">
+                  Stock activo
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CATEGORÍAS -->
+    <section id="categorias" class="reveal mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400">Secciones</p>
+          <h2 class="font-comic mt-1 text-4xl tracking-wider text-white sm:text-5xl">CATEGORÍAS</h2>
+        </div>
+        <button id="show-all-categories-btn" type="button" class="self-start rounded-xl border border-mono-line bg-mono-surface px-4 py-2 text-xs font-bold uppercase tracking-wider text-neutral-200 transition hover:border-white hover:text-white">
+          Mostrar todas
+        </button>
+      </div>
+
+      <div id="categories-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- 3. PRODUCTOS -->
+    <section id="productos" class="reveal mx-auto max-w-7xl border-t border-mono-line px-4 py-16 sm:px-6 lg:px-8">
+      <div class="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400">Catálogo</p>
+          <h2 class="font-comic mt-1 text-4xl tracking-wider text-white sm:text-5xl">PRODUCTOS</h2>
+        </div>
+
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Buscar laptop, monitor, teclado..."
+            class="w-full rounded-xl border border-mono-line bg-mono-surface px-4 py-2.5 text-sm text-white placeholder-neutral-500 outline-none transition focus:border-white sm:w-64"
+          />
+          <select
+            id="sort-select"
+            class="rounded-xl border border-mono-line bg-mono-surface px-4 py-2.5 text-sm text-white outline-none transition focus:border-white"
+          >
+            <option value="featured">Ordenar: Destacados</option>
+            <option value="price-asc">Precio: menor a mayor (S/)</option>
+            <option value="price-desc">Precio: mayor a menor (S/)</option>
+            <option value="discount">Mayor descuento</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="category-pills" class="mb-8 flex flex-wrap gap-2"></div>
+      <div id="products-grid" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- 4. OFERTAS -->
+    <section id="ofertas" class="reveal mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="rounded-3xl border-2 border-white/30 bg-mono-surface p-6 sm:p-10">
+        <div class="mb-8 flex flex-col justify-between gap-4 border-b border-mono-line pb-6 md:flex-row md:items-center">
+          <div>
+            <span class="inline-block rounded-full border border-white bg-white px-3.5 py-1 font-comicSub text-xs font-bold uppercase tracking-widest text-black">
+              Ofertas Rat
+            </span>
+            <h2 class="font-comic mt-2 text-3xl tracking-wider text-white sm:text-4xl">
+              DESCUENTOS EN SOLES (S/)
+            </h2>
+          </div>
+
+          <div class="rounded-2xl border border-mono-line bg-black px-4 py-3 text-center">
+            <div class="text-[11px] uppercase tracking-widest text-neutral-400">Tiempo restante</div>
+            <div id="countdown-timer" class="font-comicSub text-xl font-bold text-white">04:59:59</div>
+          </div>
+        </div>
+
+        <div id="deals-grid" class="grid grid-cols-1 gap-6 md:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- 5. NOSOTROS -->
+    <section id="nosotros" class="reveal mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-10 rounded-3xl border border-mono-line bg-mono-surface p-6 sm:p-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <img
+            src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=1000&q=80"
+            alt="Espacio de trabajo y tecnología Rat"
+            class="h-72 w-full rounded-2xl object-cover"
+          />
+        </div>
+        <div class="space-y-4 lg:col-span-7">
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400">Nosotros</p>
+          <h2 class="font-comic text-3xl tracking-wider text-white sm:text-4xl">
+            SOBRE Rat
+          </h2>
+          <p class="text-base leading-relaxed text-neutral-300">
+            <strong class="font-comicSub text-lg font-bold text-white">Rat</strong> es una tienda dedicada a la venta de laptops, cases, monitores y periféricos para quienes buscan equipos confiables, funcionalidad clara y precios transparentes en soles.
+          </p>
+          <p class="text-sm leading-relaxed text-neutral-400 sm:text-base">
+            Cada producto se selecciona pensando en rendimiento constante, compatibilidad y uso cotidiano en estudio, trabajo o juego.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACTO -->
+    <section id="contacto" class="reveal mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="grid gap-8 lg:grid-cols-12">
+        <div class="space-y-5 rounded-3xl border border-mono-line bg-mono-surface p-6 sm:p-8 lg:col-span-5">
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400">Contacto</p>
+          <h2 class="font-comic text-3xl tracking-wider text-white">ESCRÍBENOS</h2>
+          <p class="text-sm leading-relaxed text-neutral-300">
+            ¿Consultas sobre stock, modelos o envíos? Envíanos un mensaje o comunícate directo con <strong class="font-comicSub font-bold text-white">Rat</strong>.
+          </p>
+
+          <div class="space-y-2 text-sm text-neutral-300">
+            <p><strong class="text-white">Correo:</strong> ventas@rattienda.pe</p>
+            <p><strong class="text-white">WhatsApp:</strong> +51 932074034</p>
+            <p><strong class="text-white">Horario:</strong> Lun - Sáb · 9:00 a.m. - 8:00 p.m.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <a href="https://wa.me/51932074034?text=Hola%20Rat%2C%20quiero%20consultar%20sobre%20sus%20productos." target="_blank" rel="noreferrer" class="rounded-xl border-2 border-white bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-black transition hover:bg-neutral-200">
+              WhatsApp
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noreferrer" class="rounded-xl border border-mono-line bg-black px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:border-white">
+              Instagram
+            </a>
+            <a href="https://tiktok.com" target="_blank" rel="noreferrer" class="rounded-xl border border-mono-line bg-black px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:border-white">
+              TikTok
+            </a>
+          </div>
+        </div>
+
+        <form id="contact-form" class="space-y-4 rounded-3xl border border-mono-line bg-mono-surface p-6 sm:p-8 lg:col-span-7">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-neutral-300">Nombre</label>
+              <input id="contact-name" type="text" required placeholder="Tu nombre" class="w-full rounded-xl border border-mono-line bg-black px-4 py-2.5 text-sm text-white outline-none focus:border-white" />
+            </div>
+            <div>
+              <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-neutral-300">Correo electrónico</label>
+              <input id="contact-email" type="email" required placeholder="correo@ejemplo.com" class="w-full rounded-xl border border-mono-line bg-black px-4 py-2.5 text-sm text-white outline-none focus:border-white" />
+            </div>
+          </div>
+
+          <div>
+            <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-neutral-300">Mensaje</label>
+            <textarea id="contact-message" rows="4" required placeholder="Escribe tu consulta aquí..." class="w-full rounded-xl border border-mono-line bg-black px-4 py-2.5 text-sm text-white outline-none focus:border-white"></textarea>
+          </div>
+
+          <button type="submit" class="rounded-xl border-2 border-white bg-white px-6 py-2.5 font-comic text-lg tracking-wider text-black transition hover:bg-neutral-200">
+            ENVIAR MENSAJE
+          </button>
+
+          <p id="contact-feedback" class="hidden rounded-xl border border-white/40 bg-black px-4 py-2.5 text-sm text-white">
+            Mensaje enviado. Gracias por escribir a Rat.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="border-t border-mono-line bg-black py-8">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-center text-sm text-neutral-400 sm:flex-row sm:px-6 lg:px-8">
+      <div class="font-comic text-xl tracking-wider text-white">
+        Rat — Todos los derechos reservados © 2026
+      </div>
+      <div class="flex gap-5">
+        <a href="#inicio" class="hover:text-white">Inicio</a>
+        <a href="#productos" class="hover:text-white">Productos</a>
+        <a href="#ofertas" class="hover:text-white">Ofertas</a>
+        <a href="#contacto" class="hover:text-white">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <a
+    href="https://wa.me/51932074034?text=Hola%20Rat%2C%20deseo%20informaci%C3%B3n%20sobre%20sus%20productos."
+    target="_blank"
+    rel="noreferrer"
+    class="fixed bottom-5 right-5 z-40 rounded-full border-2 border-white bg-white px-5 py-2.5 font-comic text-lg tracking-wider text-black shadow-xl transition hover:bg-neutral-200"
+  >
+    WHATSAPP
+  </a>
+
+  <!-- CARRITO -->
+  <div id="cart-backdrop" class="fixed inset-0 z-50 hidden bg-black/80"></div>
+  <aside id="cart-drawer" class="fixed right-0 top-0 z-50 flex h-full w-full max-w-md translate-x-full flex-col rounded-l-3xl border-l border-mono-line bg-mono-bg shadow-2xl transition-transform duration-300">
+    <div class="flex items-center justify-between border-b border-mono-line px-5 py-4">
+      <div>
+        <h3 class="font-comic text-2xl tracking-wider text-white">CARRITO Rat</h3>
+        <p class="text-xs text-neutral-400">Montos en Soles (S/)</p>
+      </div>
+      <button id="close-cart-btn" type="button" class="rounded-xl border border-mono-line bg-mono-surface px-3 py-1.5 text-xs font-bold uppercase text-neutral-200 hover:border-white hover:text-white">
+        Cerrar
+      </button>
+    </div>
+
+    <div id="cart-items" class="flex-1 space-y-3 overflow-y-auto p-5"></div>
+
+    <div class="space-y-4 border-t border-mono-line bg-mono-surface p-5">
+      <div class="flex items-center justify-between text-sm text-neutral-300">
+        <span>Envío</span>
+        <span id="shipping-label" class="font-bold text-white">S/ 0.00</span>
+      </div>
+      <div class="flex items-center justify-between text-lg font-bold text-white">
+        <span>Total</span>
+        <span id="cart-total" class="font-comic text-2xl tracking-wide text-white">S/ 0.00</span>
+      </div>
+      <button id="checkout-whatsapp-btn" type="button" class="w-full rounded-xl border-2 border-white bg-white py-3 font-comic text-xl tracking-wider text-black transition hover:bg-neutral-200">
+        PEDIR POR WHATSAPP
+      </button>
+      <button id="clear-cart-btn" type="button" class="w-full rounded-xl border border-mono-line bg-black py-2.5 text-xs font-bold uppercase tracking-wider text-neutral-400 transition hover:border-white hover:text-white">
+        Vaciar carrito
+      </button>
+    </div>
+  </aside>
+
+  <!-- MODAL DE FORMULARIO Y BOLETA PARA WHATSAPP -->
+  <div id="checkout-backdrop" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-xs">
+    <div id="checkout-modal" class="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl border-2 border-white bg-mono-surface p-6 text-white shadow-2xl">
+      <div class="flex items-center justify-between border-b border-mono-line pb-4">
+        <div>
+          <span class="rounded-full border border-white bg-white px-3 py-0.5 font-comicSub text-xs font-bold uppercase text-black">
+            Paso previo a WhatsApp
+          </span>
+          <h3 class="font-comic mt-1.5 text-3xl tracking-wider text-white">DATOS DE BOLETA Y PEDIDO</h3>
+        </div>
+        <button id="close-checkout-btn" type="button" class="rounded-xl border border-mono-line bg-black px-3 py-1.5 text-xs font-bold uppercase text-neutral-300 hover:border-white hover:text-white">
+          Cerrar
+        </button>
+      </div>
+
+      <form id="checkout-form" class="mt-5 space-y-4">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-neutral-300">Nombre completo</label>
+            <input id="buyer-name" type="text" required placeholder="Ej. Luis Paredes" class="w-full rounded-xl border border-mono-line bg-black px-4 py-2.5 text-sm text-white outline-none focus:border-white" />
+          </div>
+          <div>
+            <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-neutral-300">DNI o RUC</label>
+            <input id="buyer-doc" type="text" required maxlength="11" placeholder="Ej. 72458910" class="w-full rounded-xl border border-mono-line bg-black px-4 py-2.5 text-sm text-white outline-none focus:border-white" />
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-neutral-300">Celular de contacto</label>
+            <input id="buyer-phone" type="tel" required placeholder="Ej. 987654321" class="w-full rounded-xl border border-mono-line bg-black px-4 py-2.5 text-sm text-white outline-none focus:border-white" />
+          </div>
+          <div>
+            <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-neutral-300">Tipo de comprobante</label>
+            <select id="buyer-receipt" class="w-full rounded-xl border border-mono-line bg-black px-4 py-2.5 text-sm text-white outline-none focus:border-white">
+              <option value="Boleta de Venta">Boleta de Venta</option>
+              <option value="Factura">Factura</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-neutral-300">Entrega</label>
+            <select id="buyer-delivery" class="w-full rounded-xl border border-mono-line bg-black px-4 py-2.5 text-sm text-white outline-none focus:border-white">
+              <option value="Envío a domicilio">Envío a domicilio</option>
+              <option value="Recojo coordinado">Recojo coordinado</option>
+            </select>
+          </div>
+          <div>
+            <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-neutral-300">Método de pago</label>
+            <select id="buyer-payment" class="w-full rounded-xl border border-mono-line bg-black px-4 py-2.5 text-sm text-white outline-none focus:border-white">
+              <option value="Yape / Plin">Yape / Plin</option>
+              <option value="Transferencia bancaria">Transferencia bancaria</option>
+              <option value="Efectivo contra entrega">Efectivo contra entrega</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-neutral-300">Dirección o referencia</label>
+          <input id="buyer-address" type="text" required placeholder="Calle, número, distrito o punto de referencia" class="w-full rounded-xl border border-mono-line bg-black px-4 py-2.5 text-sm text-white outline-none focus:border-white" />
+        </div>
+
+        <div id="receipt-preview" class="rounded-2xl border border-mono-line bg-black p-4 text-xs text-neutral-300"></div>
+
+        <button type="submit" class="w-full rounded-xl border-2 border-white bg-white py-3 font-comic text-xl tracking-wider text-black transition hover:bg-neutral-200">
+          DESCARGAR BOLETA PDF Y ENVIAR A WHATSAPP
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Librería para generar la boleta PDF en el navegador -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
